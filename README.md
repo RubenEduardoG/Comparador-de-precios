@@ -1,6 +1,8 @@
 # Comparador de precios: demo
 
-Versión de demostración del comparador de precios de supermercados. Los artículos y precios son de ejemplo.
+Versión de demostración del comparador de precios de supermercados.
+
+Los precios de las cadenas (Carrefour, Coto, Día, Jumbo y ChangoMás) son **reales**, tomados de sus páginas web el 27/11/2026. "Mi precio" es un valor de ejemplo. El historial de precios se arma con cada actualización, por eso en la demo hay un solo día.
 
 Es una página estática (un solo `index.html`), sin dependencias ni compilación.
 
@@ -14,4 +16,4 @@ Es una página estática (un solo `index.html`), sin dependencias ni compilació
 
 - **Comparativo**: tabla con el precio propio contra cada cadena, filtros, buscador y detalle por artículo con gráfico de evolución.
 - **Revisar equivalencias**: confirmar qué producto de cada cadena corresponde a cada artículo.
-- **Estado y actualización**: estado de lectura de cada cadena y actualización simulada.
+- **Estado y actualización**: estado de lectura de cada cadena (en la demo, la actualización es simulada).
