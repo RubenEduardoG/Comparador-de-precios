@@ -17,3 +17,12 @@ Es una página estática (un solo `index.html`), sin dependencias ni compilació
 - **Comparativo**: tabla con el precio propio contra cada cadena, filtros, buscador y detalle por artículo con gráfico de evolución.
 - **Revisar equivalencias**: confirmar qué producto de cada cadena corresponde a cada artículo.
 - **Estado y actualización**: estado de lectura de cada cadena (en la demo, la actualización es simulada).
+
+## Actualización automática
+
+`actualizar/actualizar.py` lee los precios de las páginas de cada cadena y regenera `datos.json`.
+GitHub Actions lo corre solo todos los días a las **9:00 y 18:00** (hora de Argentina) y guarda
+el resultado en el repositorio; Vercel publica el cambio automáticamente. Con cada lectura se suma
+un punto al gráfico de evolución de precios.
+
+Para correrlo a mano: pestaña **Actions → Actualizar precios → Run workflow**.

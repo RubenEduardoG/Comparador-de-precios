@@ -755,6 +755,8 @@ $("#btn-actualizar").addEventListener("click", async () => {
   S.demo = await detectarModo();
   if (S.demo) {
     S.demoDatos = JSON.parse($("#datos-demo").textContent.replace("/*DEMO_INICIO*/", "").replace("/*DEMO_FIN*/", ""));
+    try { const r = await fetch("datos.json", { cache: "no-store" }); if (r.ok) S.demoDatos = await r.json(); } catch {}
+    if (S.demoDatos.aviso) $("#aviso-demo").textContent = S.demoDatos.aviso;
     if (!S.demoDatos.comparativo) { document.body.innerHTML = '<div class="vacio-grande"><h3>No se pudo conectar con el programa</h3>Abrí esta página con <code>python -m comparador servidor</code>.</div>'; return; }
     $("#aviso-demo").hidden = false;
   }

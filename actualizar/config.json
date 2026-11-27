@@ -1,0 +1,1112 @@
+{
+ "nota": "Configuración de la demo. 'mi_precio' es un precio de EJEMPLO. Los precios de las cadenas se leen de sus páginas.",
+ "cadenas": {
+  "carrefour": {
+   "nombre": "Carrefour",
+   "tipo": "vtex",
+   "url": "https://www.carrefour.com.ar"
+  },
+  "coto": {
+   "nombre": "Coto",
+   "tipo": "coto",
+   "url": "https://www.coto.com.ar",
+   "sucursal": "200"
+  },
+  "dia": {
+   "nombre": "Día",
+   "tipo": "vtex",
+   "url": "https://diaonline.supermercadosdia.com.ar"
+  },
+  "jumbo": {
+   "nombre": "Jumbo",
+   "tipo": "vtex",
+   "url": "https://www.jumbo.com.ar"
+  },
+  "changomas": {
+   "nombre": "ChangoMás",
+   "tipo": "vtex",
+   "url": "https://www.masonline.com.ar"
+  }
+ },
+ "pendientes": [
+  [
+   "1005",
+   "changomas"
+  ],
+  [
+   "1005",
+   "dia"
+  ],
+  [
+   "1005",
+   "jumbo"
+  ],
+  [
+   "2001",
+   "coto"
+  ],
+  [
+   "2001",
+   "jumbo"
+  ],
+  [
+   "2003",
+   "coto"
+  ]
+ ],
+ "articulos": [
+  {
+   "articulo": "1001",
+   "descripcion": "BANANA X KG",
+   "categoria": "Frutas",
+   "subclase": "Banana",
+   "formato": "Hiper",
+   "mi_precio": 2299.0,
+   "ean": null,
+   "busqueda": "banana",
+   "patron": "^banana.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Banana selección x kg.",
+     "kg": true,
+     "slug": "banana-seleccion-x-kg-719074"
+    },
+    "dia": {
+     "nombre": "Banana x Kg.",
+     "kg": true,
+     "slug": "banana-x-kg-90110"
+    },
+    "jumbo": {
+     "nombre": "Banana Ecuador X Kg",
+     "kg": true,
+     "slug": "banana-ecuador-x-kg-2"
+    },
+    "changomas": {
+     "nombre": "Banana 1 Kg",
+     "kg": true,
+     "slug": "banana-300g"
+    },
+    "coto": {
+     "nombre": "Banana Cavendish X Kg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "1002",
+   "descripcion": "MANZANA ROJA X KG",
+   "categoria": "Frutas",
+   "subclase": "Manzana",
+   "formato": "Hiper",
+   "mi_precio": 3569.0,
+   "ean": null,
+   "busqueda": "manzana roja",
+   "patron": "^manzana (roja|red).*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Manzana roja x kg.",
+     "kg": true,
+     "slug": "manzana-red-x-kg-432782"
+    },
+    "dia": {
+     "nombre": "Manzana Roja x Kg.",
+     "kg": true,
+     "slug": "manzana-roja-x-kg-90039"
+    },
+    "jumbo": {
+     "nombre": "Manzana Roja Por Kg",
+     "kg": true,
+     "slug": "manzana-roja-por-kg-2"
+    },
+    "changomas": {
+     "nombre": "Manzana Roja 1 Kg",
+     "kg": true,
+     "slug": "manzana-roja-400g"
+    },
+    "coto": {
+     "nombre": "Manzana Red . Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "1003",
+   "descripcion": "MANZANA GRANNY SMITH X KG",
+   "categoria": "Frutas",
+   "subclase": "Manzana",
+   "formato": "Hiper",
+   "mi_precio": 5389.0,
+   "ean": null,
+   "busqueda": "manzana granny",
+   "patron": "^manzana.*granny.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Manzana granny especial x kg.",
+     "kg": true,
+     "slug": "manzana-granny-especial-x-kg-61585"
+    },
+    "changomas": {
+     "nombre": "Manzana Granny 1 Kg",
+     "kg": true,
+     "slug": "manzana-granny-400g"
+    }
+   }
+  },
+  {
+   "articulo": "1004",
+   "descripcion": "PERA X KG",
+   "categoria": "Frutas",
+   "subclase": "Pera",
+   "formato": "Hiper",
+   "mi_precio": 3299.0,
+   "ean": null,
+   "busqueda": "pera",
+   "patron": "^pera.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Pera x kg.",
+     "kg": true,
+     "slug": "pera-x-kg"
+    },
+    "dia": {
+     "nombre": "Pera x Kg.",
+     "kg": true,
+     "slug": "pera-x-kg-90113"
+    },
+    "jumbo": {
+     "nombre": "Pera Packhan Elegida Por Kg",
+     "kg": true,
+     "slug": "pera-packhan-elegida-por-kg-2"
+    },
+    "changomas": {
+     "nombre": "Pera Williams 1 Kg",
+     "kg": true,
+     "slug": "pera-williams-500g"
+    },
+    "coto": {
+     "nombre": "Pera Packams X Kg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "1005",
+   "descripcion": "NARANJA JUGO X KG",
+   "categoria": "Frutas",
+   "subclase": "Naranja",
+   "formato": "Hiper",
+   "mi_precio": 1819.0,
+   "ean": null,
+   "busqueda": "naranja",
+   "patron": "^naranja.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Naranja de jugo x kg.",
+     "kg": true,
+     "slug": "naranja-de-jugo-x-kg-8314"
+    },
+    "dia": {
+     "nombre": "Naranja Ombligo x Kg.",
+     "kg": true,
+     "slug": "naranja-ombligo-x-kg-90118"
+    },
+    "jumbo": {
+     "nombre": "Naranja Ombligo Elegida Por Kg",
+     "kg": true,
+     "slug": "naranja-ombligo-elegida-por-kg-2"
+    },
+    "changomas": {
+     "nombre": "Naranja Valencia 1 Kg",
+     "kg": true,
+     "slug": "naranja-valencia-500g-2"
+    },
+    "coto": {
+     "nombre": "Naranja Jugo Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "1006",
+   "descripcion": "MANDARINA X KG",
+   "categoria": "Frutas",
+   "subclase": "Mandarina",
+   "formato": "Hiper",
+   "mi_precio": 1789.0,
+   "ean": null,
+   "busqueda": "mandarina",
+   "patron": "^mandarina.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Mandarina x kg.",
+     "kg": true,
+     "slug": "mandarina-x-kg"
+    },
+    "dia": {
+     "nombre": "Mandarina x Kg.",
+     "kg": true,
+     "slug": "mandarina-x-kg-90119"
+    },
+    "jumbo": {
+     "nombre": "Mandarina Murcot Por Kg",
+     "kg": true,
+     "slug": "mandarina-murcot-por-kg"
+    },
+    "coto": {
+     "nombre": "Mandarina Murcot Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "1007",
+   "descripcion": "LIMON X KG",
+   "categoria": "Frutas",
+   "subclase": "Limón",
+   "formato": "Hiper",
+   "mi_precio": 2109.0,
+   "ean": null,
+   "busqueda": "limon",
+   "patron": "^limon.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Limón x kg.",
+     "kg": true,
+     "slug": "limon-x-kg-8312"
+    },
+    "dia": {
+     "nombre": "Limón x Kg.",
+     "kg": true,
+     "slug": "limon-x-kg-90114"
+    },
+    "jumbo": {
+     "nombre": "Limón X Kg",
+     "kg": true,
+     "slug": "limon-x-kg"
+    },
+    "changomas": {
+     "nombre": "Limón 1 Kg",
+     "kg": true,
+     "slug": "limon-500g"
+    },
+    "coto": {
+     "nombre": "Limón x Kg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2001",
+   "descripcion": "PAPA NEGRA X KG",
+   "categoria": "Verduras",
+   "subclase": "Papa",
+   "formato": "Hiper",
+   "mi_precio": 2879.0,
+   "ean": null,
+   "busqueda": "papa",
+   "patron": "^papa.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Papa fraccionada x kg",
+     "kg": true,
+     "slug": "papa-fraccionada-x-kg-270872"
+    },
+    "dia": {
+     "nombre": "Papa Negra x Kg.",
+     "kg": true,
+     "slug": "papa-negra-x-kg-90094"
+    },
+    "jumbo": {
+     "nombre": "Papa Cepillada Granel Por Kg",
+     "kg": true,
+     "slug": "papa-cepillada-granel-por-kg-2"
+    },
+    "coto": {
+     "nombre": "Papa Blanca . Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2002",
+   "descripcion": "CEBOLLA X KG",
+   "categoria": "Verduras",
+   "subclase": "Cebolla",
+   "formato": "Hiper",
+   "mi_precio": 2059.0,
+   "ean": null,
+   "busqueda": "cebolla",
+   "patron": "^cebolla.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Cebolla x kg.",
+     "kg": true,
+     "slug": "cebolla-x-kg"
+    },
+    "dia": {
+     "nombre": "Cebolla Elegida Premium x Kg.",
+     "kg": true,
+     "slug": "cebolla-elegida-premium-x-kg-90141"
+    },
+    "jumbo": {
+     "nombre": "Cebolla Superior Por Kg",
+     "kg": true,
+     "slug": "cebolla-superior-por-kg"
+    },
+    "coto": {
+     "nombre": "Cebolla A Granel X Kg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2003",
+   "descripcion": "TOMATE REDONDO X KG",
+   "categoria": "Verduras",
+   "subclase": "Tomate",
+   "formato": "Hiper",
+   "mi_precio": 4749.0,
+   "ean": null,
+   "busqueda": "tomate",
+   "patron": "^tomate.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Tomate x kg.",
+     "kg": true,
+     "slug": "tomate-x-kg"
+    },
+    "dia": {
+     "nombre": "Tomate Redondo x Kg.",
+     "kg": true,
+     "slug": "tomate-redondo-x-kg-90127"
+    },
+    "coto": {
+     "nombre": "Tomate Red X Kg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2004",
+   "descripcion": "ZANAHORIA X KG",
+   "categoria": "Verduras",
+   "subclase": "Zanahoria",
+   "formato": "Hiper",
+   "mi_precio": 1509.0,
+   "ean": null,
+   "busqueda": "zanahoria",
+   "patron": "^zanahoria.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Zanahoria x kg.",
+     "kg": true,
+     "slug": "zanahoria-x-kg-630573"
+    },
+    "dia": {
+     "nombre": "Zanahoria x Kg.",
+     "kg": true,
+     "slug": "zanahoria-x-kg-90122"
+    },
+    "jumbo": {
+     "nombre": "Zanahoria Por Kg",
+     "kg": true,
+     "slug": "zanahoria-por-kg-4"
+    },
+    "coto": {
+     "nombre": "Zanahoria Seleccion Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2005",
+   "descripcion": "LECHUGA CRIOLLA X KG",
+   "categoria": "Verduras",
+   "subclase": "Lechuga",
+   "formato": "Hiper",
+   "mi_precio": 2929.0,
+   "ean": null,
+   "busqueda": "lechuga criolla",
+   "patron": "^lechuga.*(criolla|mantecosa).*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Lechuga criolla x kg.",
+     "kg": true,
+     "slug": "lechuga-criolla-x-kg"
+    },
+    "jumbo": {
+     "nombre": "Lechuga Criolla Por Kg",
+     "kg": true,
+     "slug": "lechuga-criolla-por-kg-2"
+    },
+    "coto": {
+     "nombre": "Lechuga Criolla X Kg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2006",
+   "descripcion": "ZAPALLITO REDONDO X KG",
+   "categoria": "Verduras",
+   "subclase": "Zapallito",
+   "formato": "Hiper",
+   "mi_precio": 1649.0,
+   "ean": null,
+   "busqueda": "zapallito",
+   "patron": "^zapallito.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Zapallito redondo x kg.",
+     "kg": true,
+     "slug": "zapallito-redondo-x-kg-2-8399"
+    },
+    "dia": {
+     "nombre": "Zapallito Redondo x Kg.",
+     "kg": true,
+     "slug": "zapallito-redondo-x-kg-90121"
+    },
+    "jumbo": {
+     "nombre": "Zapallito Redondo Por Kg",
+     "kg": true,
+     "slug": "zapallito-redondo-por-kg-2"
+    },
+    "coto": {
+     "nombre": "Zapallito Redondo Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "2007",
+   "descripcion": "PIMIENTO ROJO X KG",
+   "categoria": "Verduras",
+   "subclase": "Morrón",
+   "formato": "Hiper",
+   "mi_precio": 6989.0,
+   "ean": null,
+   "busqueda": "pimiento rojo",
+   "patron": "^(pimiento|morron).*rojo.*kg",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Pimiento rojo x kg",
+     "kg": true,
+     "slug": "pimiento-rojo-x-kg-2"
+    },
+    "jumbo": {
+     "nombre": "Pimiento Rojo X Kg",
+     "kg": true,
+     "slug": "pimiento-rojo-por-kg-3"
+    },
+    "coto": {
+     "nombre": "Pimiento Rojo Xkg",
+     "kg": true,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "3001",
+   "descripcion": "YERBA PLAYADITO SUAVE 1 KG",
+   "categoria": "Almacén",
+   "subclase": "Yerba",
+   "formato": "Hiper",
+   "mi_precio": 5419.0,
+   "ean": "7793704000928",
+   "busqueda": "yerba playadito",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Yerba mate Playadito suave con palo 1 kg.",
+     "kg": false,
+     "slug": "yerba-mate-playadito-suave-con-palo-1-kg"
+    },
+    "dia": {
+     "nombre": "Yerba Mate Playadito Suave 1 Kg.",
+     "kg": false,
+     "slug": "yerba-mate-playadito-suave-1-kg-269577"
+    },
+    "jumbo": {
+     "nombre": "Yerba Mate Suave 1 Kg Playadito",
+     "kg": false,
+     "slug": "yerba-mate-playadito-suave-1-kg"
+    },
+    "changomas": {
+     "nombre": "Yerba Mate Suave Playadito 1kg",
+     "kg": false,
+     "slug": "yerba-mate-suave-playadito-1kg-2"
+    },
+    "coto": {
+     "nombre": "Yerba Mate Suave PLAYADITO 1 Kg",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "3003",
+   "descripcion": "FIDEOS SPAGHETTI RINA MATARAZZO 500 G",
+   "categoria": "Almacén",
+   "subclase": "Pastas",
+   "formato": "Hiper",
+   "mi_precio": 3559.0,
+   "ean": "7790070336651",
+   "busqueda": "fideos matarazzo spaghetti",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Fideos Rina Matarazzo spaghetti 500 g.",
+     "kg": false,
+     "slug": "fideos-rina-matarazzo-spaghetti-500-g-731008"
+    },
+    "dia": {
+     "nombre": "Spaghetti Rina Matarazzo 500 Gr.",
+     "kg": false,
+     "slug": "spaghetti-rina-matarazzo-500-gr-270885"
+    },
+    "jumbo": {
+     "nombre": "Fideos Spaghetti 500 Grs Rina",
+     "kg": false,
+     "slug": "fideos-rina-spaghetti-ce-500g-2"
+    },
+    "changomas": {
+     "nombre": "Fideos Rina Spaghetti 500g",
+     "kg": false,
+     "slug": "spaghetti-rina-matarazzo-500-g-2"
+    },
+    "coto": {
+     "nombre": "Fideos Spaghetti Rina 500g",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "3004",
+   "descripcion": "ARROZ PARBOIL GALLO ORO 1 KG",
+   "categoria": "Almacén",
+   "subclase": "Arroz",
+   "formato": "Hiper",
+   "mi_precio": 3369.0,
+   "ean": "7790070431417",
+   "busqueda": "arroz gallo oro",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Arroz parboil Gallo oro en bolsa 1 kg",
+     "kg": false,
+     "slug": "arroz-parboil-gallo-oro-en-bolsa-1-kg-718787"
+    },
+    "dia": {
+     "nombre": "Arroz Parboil Gallo 1 Kg.",
+     "kg": false,
+     "slug": "arroz-parboil-gallo-1-kg-295459"
+    },
+    "jumbo": {
+     "nombre": "Arroz Grano Largo Parboil 1 Kg Gallo Oro",
+     "kg": false,
+     "slug": "arroz-parboil-en-bolsa-1-kg-gallo-oro"
+    },
+    "changomas": {
+     "nombre": "Arroz Gallo Parboil 1kg",
+     "kg": false,
+     "slug": "arroz-gallo-parboil-1-kg-2"
+    },
+    "coto": {
+     "nombre": "Arroz Parboil Gallo Oro 1kg",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "3005",
+   "descripcion": "ACEITE GIRASOL NATURA 1,5 L",
+   "categoria": "Almacén",
+   "subclase": "Aceites",
+   "formato": "Hiper",
+   "mi_precio": 8089.0,
+   "ean": "7790272001029",
+   "busqueda": "aceite natura girasol",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Aceite de girasol Natura 1.5 lts",
+     "kg": false,
+     "slug": "aceite-de-girasol-natura-1-5-lts"
+    },
+    "dia": {
+     "nombre": "Aceite de Girasol Natura 1,5 Lt.",
+     "kg": false,
+     "slug": "aceite-de-girasol-natura-15-lt-78856"
+    },
+    "jumbo": {
+     "nombre": "Aceite De Girasol 1.5 L Natura",
+     "kg": false,
+     "slug": "aceite-de-girasol1-5-l-natura"
+    },
+    "changomas": {
+     "nombre": "Aceite De Girasol Natura 1.5 L",
+     "kg": false,
+     "slug": "aceite-de-girasol-natura-1-5-lt-2"
+    },
+    "coto": {
+     "nombre": "Aceite Girasol NATURA Botella 1.5 L",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "3006",
+   "descripcion": "AZUCAR LEDESMA SUPERIOR 1 KG",
+   "categoria": "Almacén",
+   "subclase": "Azúcar",
+   "formato": "Hiper",
+   "mi_precio": 1759.0,
+   "ean": "7792540250450",
+   "busqueda": "azucar ledesma",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Azúcar Ledesma molida superior bolsa 1 kg.",
+     "kg": false,
+     "slug": "azucar-ledesma-molida-superior-bolsa-1-kg"
+    },
+    "dia": {
+     "nombre": "Azúcar Ledesma Refinado Superior 1 Kg.",
+     "kg": false,
+     "slug": "azucar-ledesma-refinado-superior-1-kg-129208"
+    },
+    "jumbo": {
+     "nombre": "Azúcar Molida 1 Kg Ledesma",
+     "kg": false,
+     "slug": "azucar-ledesma-superior-x"
+    },
+    "changomas": {
+     "nombre": "Azúcar Ledesma Superior Refinada 1 Kg",
+     "kg": false,
+     "slug": "azucar-superior-ledesma-1-kg-2"
+    }
+   }
+  },
+  {
+   "articulo": "3007",
+   "descripcion": "MAYONESA HELLMANNS CASERA DOYPACK 445 G",
+   "categoria": "Almacén",
+   "subclase": "Aderezos",
+   "formato": "Hiper",
+   "mi_precio": 4949.0,
+   "ean": "7794000005143",
+   "busqueda": "mayonesa hellmanns",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Mayonesa Hellmanns receta casera doypack 445 g.",
+     "kg": false,
+     "slug": "mayonesa-hellmanns-receta-casera-doypack-445-g-698267"
+    },
+    "jumbo": {
+     "nombre": "Mayonesa Tipo Casera 445 Grs Hellmann's",
+     "kg": false,
+     "slug": "mayonesa-tipo-casera-hellmanns-445-gr"
+    },
+    "changomas": {
+     "nombre": "Mayonesa Hellmanns 445 G",
+     "kg": false,
+     "slug": "mayonesa-hellmanns-receta-casera-doypack-445gr-2"
+    },
+    "coto": {
+     "nombre": "Mayonesa HELLMANNS Tipo Casera 445g",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "3008",
+   "descripcion": "GALLETITAS OREO SIN GLUTEN 95 G",
+   "categoria": "Almacén",
+   "subclase": "Galletitas",
+   "formato": "Hiper",
+   "mi_precio": 3029.0,
+   "ean": "7622202038099",
+   "busqueda": "galletitas oreo",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Galletitas Oreo sin gluten 95 g.",
+     "kg": false,
+     "slug": "galletitas-oreo-sin-gluten-95-g-740135"
+    },
+    "dia": {
+     "nombre": "Galletitas Oreo Sin Gluten 95 Gr.",
+     "kg": false,
+     "slug": "galletitas-oreo-sin-gluten-95-gr-4522"
+    },
+    "jumbo": {
+     "nombre": "Galletitas Sin Tacc 95 Gr Oreo",
+     "kg": false,
+     "slug": "galletitas-sin-tacc-95-gr-oreo"
+    },
+    "changomas": {
+     "nombre": "Galletitas Oreo Sin Gluten 95 G",
+     "kg": false,
+     "slug": "galletitas-oreo-sin-gluten-95-g-2"
+    },
+    "coto": {
+     "nombre": "Galletitas OREO Sin Gluten 95g",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "4001",
+   "descripcion": "LECHE LA SERENISIMA 2% LARGA VIDA 1 L",
+   "categoria": "Lácteos",
+   "subclase": "Leche",
+   "formato": "Hiper",
+   "mi_precio": 2969.0,
+   "ean": "7790742335401",
+   "busqueda": "leche la serenisima",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Leche entera larga vida La Serenísima 2 % 1 l.",
+     "kg": false,
+     "slug": "leche-entera-larga-vida-la-serenisima-2-1-l-660437"
+    },
+    "dia": {
+     "nombre": "Leche Descremada La Serenísima Botella 2% 1 Lt.",
+     "kg": false,
+     "slug": "leche-descremada-la-serenisima-botella-2--1-lt-34225"
+    },
+    "jumbo": {
+     "nombre": "Leche Uat La Serenísima Descremada 1 lt",
+     "kg": false,
+     "slug": "leche-uat-la-serenisima-descremada-21lt"
+    },
+    "changomas": {
+     "nombre": "Leche Larga Vida La Serenísima Clásica Mas Liviana 1 L",
+     "kg": false,
+     "slug": "leche-larga-vida-la-serenisima-clasica-mas-liviana-1-l-2"
+    },
+    "coto": {
+     "nombre": "Leche Clásica Mas Liviana LA SERENISIMA Botella Larga Vida 1l",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "4002",
+   "descripcion": "YOGUR BEBIBLE TREGAR FRUTILLA 900 G",
+   "categoria": "Lácteos",
+   "subclase": "Yogur",
+   "formato": "Hiper",
+   "mi_precio": 3849.0,
+   "ean": "7793913013573",
+   "busqueda": "yogur bebible tregar frutilla",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Yogur semidescremado bebible Tregar de frutilla 900 g.",
+     "kg": false,
+     "slug": "yogur-semidescremado-bebible-tregar-de-frutilla-900-g-718164"
+    },
+    "jumbo": {
+     "nombre": "Yogurt Sabor Frutilla Entero 900 Grs Tregar",
+     "kg": false,
+     "slug": "yogur-entero-tregar-frutilla-sachet-900-gr"
+    },
+    "changomas": {
+     "nombre": "Yogur Bebible Tregar Frutilla 900 G",
+     "kg": false,
+     "slug": "yogur-bebible-tregar-sabor-frutilla-900g-2"
+    }
+   }
+  },
+  {
+   "articulo": "4004",
+   "descripcion": "MANTECA LA SERENISIMA 200 G",
+   "categoria": "Lácteos",
+   "subclase": "Manteca",
+   "formato": "Hiper",
+   "mi_precio": 4889.0,
+   "ean": "7793940054006",
+   "busqueda": "manteca la serenisima",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Manteca La Serenísima extra para untar 200 g.",
+     "kg": false,
+     "slug": "manteca-la-serenisima-extra-para-untar-200-g"
+    },
+    "dia": {
+     "nombre": "Manteca La Serenísima 200 Gr.",
+     "kg": false,
+     "slug": "manteca-la-serenisima-200-gr-14938"
+    },
+    "jumbo": {
+     "nombre": "Manteca Clásica 200 Grs La Serenisima",
+     "kg": false,
+     "slug": "manteca-ls-bienestar-animal-200-g"
+    },
+    "changomas": {
+     "nombre": "Manteca La Serenisima Clásica 200 G",
+     "kg": false,
+     "slug": "manteca-la-serenisima-200-gr-2"
+    },
+    "coto": {
+     "nombre": "Manteca LA SERENISIMA 200gr",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "5001",
+   "descripcion": "GASEOSA COCA COLA ORIGINAL 2,25 L",
+   "categoria": "Bebidas",
+   "subclase": "Gaseosas",
+   "formato": "Hiper",
+   "mi_precio": 5859.0,
+   "ean": "7790895000997",
+   "busqueda": "coca cola 2,25",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Gaseosa cola Coca Cola sabor original 2,25 lts",
+     "kg": false,
+     "slug": "gaseosa-cola-coca-cola-sabor-original-225-lts-30138"
+    },
+    "dia": {
+     "nombre": "Gaseosa Coca-Cola Sabor Original 2.25 Lt.",
+     "kg": false,
+     "slug": "gaseosa-coca-cola-sabor-original-225-lt-14837"
+    },
+    "jumbo": {
+     "nombre": "Gaseosa Coca-cola Sabor Original 2.25 L",
+     "kg": false,
+     "slug": "gaseosa-coca-cola-sabor-original-2-25-l"
+    },
+    "changomas": {
+     "nombre": "Gaseosa Coca Cola Sabor Original Menos Azúcares 2,25 L",
+     "kg": false,
+     "slug": "gaseosa-coca-cola-sabor-original-2-25-lt-2"
+    },
+    "coto": {
+     "nombre": "Gaseosa Coca-Cola Sabor Original 2,25 Lt",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "5002",
+   "descripcion": "CERVEZA QUILMES BAJO CERO LATA 473 ML",
+   "categoria": "Bebidas",
+   "subclase": "Cervezas",
+   "formato": "Hiper",
+   "mi_precio": 1689.0,
+   "ean": "7792798015290",
+   "busqueda": "cerveza quilmes bajo cero lata",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Cerveza blanca Quilmes Bajo cero en lata 473 ml",
+     "kg": false,
+     "slug": "cerveza-blanca-quilmes-bajo-cero-en-lata-473-ml-767995"
+    },
+    "dia": {
+     "nombre": "Cerveza Bajo Cero Quilmes 473 Ml.",
+     "kg": false,
+     "slug": "cerveza-bajo-cero-quilmes-473-ml-309505"
+    },
+    "changomas": {
+     "nombre": "Cerveza Rubia Quilmes Bajocero 473 Ml",
+     "kg": false,
+     "slug": "cerveza-rubia-quilmes-bajocero-473-ml"
+    }
+   }
+  },
+  {
+   "articulo": "5003",
+   "descripcion": "AGUA VILLAVICENCIO SIN GAS 2 L",
+   "categoria": "Bebidas",
+   "subclase": "Aguas",
+   "formato": "Hiper",
+   "mi_precio": 2989.0,
+   "ean": "7799155000197",
+   "busqueda": "agua villavicencio",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Agua mineral sin gas Villavicencio 2 lts",
+     "kg": false,
+     "slug": "agua-mineral-sin-gas-villavicencio-2-lts-727428"
+    },
+    "dia": {
+     "nombre": "Agua Sin Gas Villavicencio 2 Lt.",
+     "kg": false,
+     "slug": "agua-sin-gas-villavicencio-2-lt-298974"
+    },
+    "jumbo": {
+     "nombre": "Agua Sin Gas Villavicencio 2 L",
+     "kg": false,
+     "slug": "agua-sin-gas-villavicencio-2-l"
+    },
+    "changomas": {
+     "nombre": "Agua Mineral Villavicencio Sin Gas 2 L",
+     "kg": false,
+     "slug": "agua-mineral-villavicencio-sin-gas-2-l-2"
+    },
+    "coto": {
+     "nombre": "Agua Sin Gas Mineral Villavicencio 2000c",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "6001",
+   "descripcion": "DETERGENTE MAGISTRAL ULTRA LIMON 750 ML",
+   "categoria": "Limpieza",
+   "subclase": "Detergentes",
+   "formato": "Hiper",
+   "mi_precio": 8269.0,
+   "ean": "7790990003046",
+   "busqueda": "detergente magistral",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Detergente Magistral Ultra Limón Botella 750 ml",
+     "kg": false,
+     "slug": "detergente-magistral-ultra-limon-en-botella-750-ml-741299"
+    },
+    "dia": {
+     "nombre": "Detergente Magistral Ultra Limon Botella 750 Ml.",
+     "kg": false,
+     "slug": "detergente-magistral-ultra-limon-botella-750-ml-191946"
+    },
+    "jumbo": {
+     "nombre": "Detergente para Lavavajillas Ultra Limón 750 Ml Magistral",
+     "kg": false,
+     "slug": "detergente-magistral-ultra-limon-botella-750-ml"
+    },
+    "changomas": {
+     "nombre": "Detergente Magistral Ultra Desengrasante Limon 750ml",
+     "kg": false,
+     "slug": "detergente-magistral-ultra-desengrasante-limon-750ml"
+    },
+    "coto": {
+     "nombre": "Detergente MAGISTRAL Ultra Limón Botella 750ml",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "6002",
+   "descripcion": "JABON EN POLVO ALA BICARBONATO 400 G",
+   "categoria": "Limpieza",
+   "subclase": "Lavado",
+   "formato": "Hiper",
+   "mi_precio": 1699.0,
+   "ean": "7791290796812",
+   "busqueda": "jabon en polvo ala",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Jabón en polvo Ala Bicarbonato 400 grs",
+     "kg": false,
+     "slug": "jabon-en-polvo-ala-bicarbonato-400-grs-778342"
+    }
+   }
+  },
+  {
+   "articulo": "6003",
+   "descripcion": "LAVANDINA AYUDIN ORIGINAL 1 L",
+   "categoria": "Limpieza",
+   "subclase": "Lavandina",
+   "formato": "Hiper",
+   "mi_precio": 1649.0,
+   "ean": "7790132098459",
+   "busqueda": "lavandina ayudin",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Lavandina Ayudín original 1 l.",
+     "kg": false,
+     "slug": "lavandina-ayudin-original-1-l"
+    },
+    "dia": {
+     "nombre": "Lavandina Ayudín Original 1 Lt.",
+     "kg": false,
+     "slug": "lavandina-ayudin-original-1-lt-15128"
+    },
+    "jumbo": {
+     "nombre": "Lavandina Líquida 1 Lts Ayudín",
+     "kg": false,
+     "slug": "lavandina-ayudin-clasica-1-l"
+    },
+    "changomas": {
+     "nombre": "Lavandina Ayudín Original 1 Lt",
+     "kg": false,
+     "slug": "lavandina-tradicional-ayudin-1-lt-2"
+    },
+    "coto": {
+     "nombre": "Lavandina Liquida AYUDÍN Botella 1 L",
+     "kg": false,
+     "slug": null
+    }
+   }
+  },
+  {
+   "articulo": "6004",
+   "descripcion": "PAPEL HIGIENICO ELITE DOBLE HOJA 4 X 30 M",
+   "categoria": "Limpieza",
+   "subclase": "Papel",
+   "formato": "Hiper",
+   "mi_precio": 5479.0,
+   "ean": "7790250026075",
+   "busqueda": "papel higienico elite",
+   "patron": "",
+   "cadenas": {
+    "carrefour": {
+     "nombre": "Papel higiénico Elite Ultra Suave doble hoja 30 mts 4 uni",
+     "kg": false,
+     "slug": "papel-higienico-elite-ultra-suave-doble-hoja-30-mts-4-uni-722670"
+    },
+    "dia": {
+     "nombre": "Papel Higienico Elite Ultra Suave doble hoja 30 m 4 Ud.",
+     "kg": false,
+     "slug": "papel-higienico-elite-ultra-suave-doble-hoja-30-m-4-ud-264570"
+    },
+    "jumbo": {
+     "nombre": "Papel Higiénico Ultra Suave Doble Hoja 30 Mts x 4 Un Elite",
+     "kg": false,
+     "slug": "papel-higienico-ultra-suave-doble-hoja-30-m-x-4-un-elite"
+    },
+    "coto": {
+     "nombre": "Papel Higienico ELITE Ultra Suave Doble Hoja 30 M 4 Un",
+     "kg": false,
+     "slug": null
+    }
+   }
+  }
+ ]
+}
