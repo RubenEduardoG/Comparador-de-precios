@@ -192,7 +192,35 @@
     padding: 10px 18px; border-radius: 8px; font-size: 13px; opacity: 0; transition: all .2s; z-index: 50; pointer-events: none; }
   .toast.visible { opacity: 1; transform: translateX(-50%); }
 
+  /* competencia */
+  .comp-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+  .comp-grid .ancho { grid-column: 1 / -1; }
+  .tarjeta .sub-t { color: var(--ink-2); font-size: 13px; margin: -6px 0 14px; }
+  .indice td, .indice th { cursor: default; position: static; text-align: right; }
+  .indice td:first-child, .indice th:first-child { text-align: left; }
+  .indice td.c { font-weight: 600; border-radius: 6px; }
+  .indice td.c small { display: block; font-weight: 400; color: inherit; opacity: .8; font-size: 11px; }
+  .canasta-fila { display: grid; grid-template-columns: 120px 1fr 120px; gap: 10px; align-items: center; margin: 8px 0; }
+  .canasta-fila .barra-c { height: 22px; background: var(--line-2); border-radius: 5px; overflow: hidden; }
+  .canasta-fila .barra-c i { display: block; height: 100%; background: #9fb4d3; border-radius: 5px; }
+  .canasta-fila.mia .barra-c i { background: var(--ink); }
+  .canasta-fila.mejor .barra-c i { background: var(--verde); }
+  .canasta-fila .tot { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .canasta-fila .tot small { display: block; font-weight: 500; font-size: 11px; }
+  .cambio { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  .cambio:last-child { border-bottom: 0; }
+  .cambio .que { font-weight: 600; }
+  .cambio .det { color: var(--ink-2); font-size: 12.5px; }
+  .cambio .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cambio .num b { display: block; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--panel); padding: 6px 12px; cursor: pointer; font-size: 13px; }
+  .seg button.activo { background: var(--accent); color: #fff; }
+  .nota-chica { color: var(--ink-3); font-size: 12px; margin-top: 10px; }
+
   @media (max-width: 900px) {
+    .comp-grid { grid-template-columns: 1fr; }
+    .canasta-fila { grid-template-columns: 90px 1fr 100px; }
     .kpis { grid-template-columns: repeat(2, 1fr); }
     .estado-grid { grid-template-columns: 1fr; }
     .barra { gap: 10px; padding: 0 12px; overflow-x: auto; }
@@ -210,6 +238,7 @@
     <div class="marca"><div class="logo">$</div><span class="txt">Comparador de precios</span></div>
     <nav>
       <button data-vista="comparativo" class="activo">Comparativo</button>
+      <button data-vista="competencia">Competencia</button>
       <button data-vista="revisar">Revisar<span class="largo"> equivalencias</span> <span class="badge cero" id="badge-rev">0</span></button>
       <button data-vista="estado">Estado<span class="largo"> y actualización</span></button>
     </nav>
@@ -246,6 +275,9 @@
         <button class="chip" data-v="sin">Sin precio de mercado</button>
       </div>
       <div class="espacio"></div>
+      <div class="seg" id="seg-imp" hidden title="El precio sin impuestos descuenta el IVA de cada producto (10,5% o 21%)">
+        <button data-v="con" class="activo">Con impuestos</button><button data-v="sin">Sin impuestos</button>
+      </div>
       <div class="leyenda">
         <span class="l-verde">Cadena más barata que yo</span>
         <span class="l-rojo">Cadena más cara</span>
@@ -265,6 +297,41 @@
           <span id="pag-num"></span>
           <button class="btn chico" id="pag-sig">Siguiente ›</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== COMPETENCIA ============================== -->
+  <section class="vista" id="v-competencia">
+    <div class="rev-cab">
+      <div><h2>Competencia</h2><p>Cómo se posiciona cada cadena frente a tus precios, qué cambió y quién está promocionando.</p></div>
+      <div class="espacio"></div>
+      <select class="campo" id="comp-formato"><option value="">Todos los formatos</option></select>
+    </div>
+    <div class="comp-grid">
+      <div class="tarjeta ancho">
+        <h3>Índice de precios por cadena y categoría</h3>
+        <p class="sub-t">Cuánto más cara (rojo) o más barata (verde) está cada cadena respecto de tus precios, en promedio,
+          comparando solo los artículos que tiene cada una.</p>
+        <div style="overflow-x:auto"><table class="indice" id="tabla-indice"></table></div>
+      </div>
+      <div class="tarjeta">
+        <h3>Canasta</h3>
+        <p class="sub-t" id="canasta-sub"></p>
+        <div id="canasta"></div>
+        <p class="nota-chica" id="canasta-nota"></p>
+      </div>
+      <div class="tarjeta">
+        <h3>Promociones activas</h3>
+        <p class="sub-t">Artículos de tu lista que cada cadena tiene en promoción ahora.</p>
+        <table class="indice" id="tabla-promos"></table>
+      </div>
+      <div class="tarjeta ancho">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <h3 style="margin:0">Cambios de precio</h3>
+          <div class="seg" id="seg-cambios"><button data-v="cambios_7d" class="activo">Últimos 7 días</button><button data-v="cambios">Última lectura</button></div>
+        </div>
+        <div id="lista-cambios"></div>
       </div>
     </div>
   </section>
@@ -344,8 +411,11 @@ const S = {
   demo: false, demoDatos: null,
   cadenas: {}, filas: [], filtradas: [], filtros: null,
   orden: { col: "categoria", dir: 1 }, pagina: 0, porPagina: 100, mostrar: "todos",
-  sug: null, estado: null, sondeo: null,
+  sug: null, estado: null, sondeo: null, sinImp: false, cambios: null, verCambios: "cambios_7d",
 };
+// Precio a mostrar según el modo con / sin impuestos
+const sinImp = (v, f) => v == null ? null : (S.sinImp && f.iva ? Math.round(v / (1 + f.iva / 100) * 100) / 100 : v);
+const precioDe = (p, f) => S.sinImp ? (p.precio_sin_impuestos ?? sinImp(p.precio, f)) : p.precio;
 
 // =================================================================== API
 async function api(ruta, opciones) {
@@ -402,6 +472,7 @@ function apiDemo(ruta, opciones) {
     return r({ cadenas: D.comparativo.cadenas, ...D.comparativo.filas.find(f => f.articulo === id) });
   }
   if (u.pathname === "/api/historial") return r(D.historial[q.articulo] || []);
+  if (u.pathname === "/api/cambios") return r({ cambios: D.cambios || [], cambios_7d: D.cambios_7d || [] });
   if (u.pathname === "/api/productos") {
     const t = sinAcentos(q.q).split(/\s+/).filter(Boolean);
     return r((D.productos[q.cadena] || []).filter(p => t.every(w => sinAcentos(p.nombre).includes(w))).slice(0, 30));
@@ -415,6 +486,7 @@ function irA(vista) {
   $$(".vista").forEach(v => v.classList.toggle("activa", v.id === "v-" + vista));
   if (vista === "revisar") cargarSugerencias();
   if (vista === "estado") cargarEstado();
+  if (vista === "competencia") dibujarCompetencia();
   history.replaceState(null, "", "#" + vista);
 }
 $$("nav button").forEach(b => b.addEventListener("click", () => irA(b.dataset.vista)));
@@ -424,6 +496,8 @@ async function cargarFiltros() {
   S.filtros = await api("/api/filtros");
   const llenar = (sel, valores, etiqueta) => { sel.innerHTML = `<option value="">${etiqueta}</option>` + valores.map(v => `<option>${esc(v)}</option>`).join(""); };
   llenar($("#f-formato"), S.filtros.formatos, "Todos los formatos");
+  llenar($("#comp-formato"), S.filtros.formatos, "Todos los formatos");
+  $("#comp-formato").hidden = S.filtros.formatos.length < 2;
   llenar($("#f-categoria"), S.filtros.categorias, "Todas las categorías");
   llenar($("#rev-categoria"), S.filtros.categorias, "Todas las categorías");
   $("#f-formato").hidden = !S.filtros.formatos.length;
@@ -441,6 +515,7 @@ async function cargarComparativo() {
   const d = await api("/api/comparativo");
   S.cadenas = d.cadenas; S.filas = d.filas;
   for (const f of S.filas) f._busq = sinAcentos(`${f.descripcion} ${f.articulo} ${f.ean || ""}`);
+  $("#seg-imp").hidden = !S.filas.some(f => f.iva);
   aplicarFiltros();
 }
 
@@ -463,7 +538,7 @@ function aplicarFiltros() {
 }
 
 function valorOrden(f, col) {
-  if (col.startsWith("cad:")) return f.precios[col.slice(4)]?.precio ?? null;
+  if (col.startsWith("cad:")) { const p = f.precios[col.slice(4)]; return p ? precioDe(p, f) : null; }
   return f[col] ?? null;
 }
 function ordenar() {
@@ -518,22 +593,22 @@ function dibujarTabla() {
   else vacia.hidden = true;
 
   $("#tabla tbody").innerHTML = filas.map(f => {
-    const mi = f.mi_precio;
+    const mi = f.mi_precio, miV = sinImp(mi, f);
     const celdas = cads.map(c => {
       const p = f.precios[c];
       if (!p) return `<td class="vacio">·</td>`;
       let cl = "p num";
       if (mi != null) cl += p.precio < mi ? " barato" : p.precio > mi ? " caro" : "";
       if (p.precio === f.minimo) cl += " min";
-      const tit = [p.producto, p.promo ? "Promo: " + p.promo : "", p.ajustado_por_tamano ? `Ajustado a tu presentación (publicado ${pesos(p.precio_publicado)})` : ""].filter(Boolean).join("\n");
-      return `<td class="${cl}" title="${esc(tit)}">${pesos(p.precio)}${p.ajustado_por_tamano ? '<span class="aj">*</span>' : ""}${p.promo ? '<span class="promo">%</span>' : ""}</td>`;
+      const tit = [p.producto, p.promo ? "Promo: " + p.promo : "", p.promo_tarjeta ? "Con tarjeta: " + p.promo_tarjeta : "", p.ajustado_por_tamano ? `Ajustado a tu presentación (publicado ${pesos(p.precio_publicado)})` : ""].filter(Boolean).join("\n");
+      return `<td class="${cl}" title="${esc(tit)}">${pesos(precioDe(p, f))}${p.ajustado_por_tamano ? '<span class="aj">*</span>' : ""}${p.promo ? '<span class="promo">%</span>' : ""}</td>`;
     }).join("");
     const d1 = f.dif_vs_minimo_pct, d2 = f.dif_vs_promedio_pct;
     return `<tr data-art="${esc(f.articulo)}">
       <td>${esc(f.articulo)}</td>
       <td class="desc">${esc(f.descripcion)}<div class="sub">${esc([f.categoria, f.subclase, f.formato].filter(Boolean).join(" · "))}</div></td>
-      <td class="num mio">${pesos(mi)}</td>${celdas}
-      <td class="num">${pesos(f.minimo)}<div class="sub">${esc(f.cadena_minimo || "")}</div></td>
+      <td class="num mio">${pesos(miV)}</td>${celdas}
+      <td class="num">${pesos(sinImp(f.minimo, f))}<div class="sub">${esc(f.cadena_minimo || "")}</div></td>
       <td class="num"><span class="dif ${d1 > 0 ? "pos" : d1 < 0 ? "neg" : ""}">${pct(d1)}</span></td>
       <td class="num"><span class="dif ${d2 > 0 ? "pos" : d2 < 0 ? "neg" : ""}">${pct(d2)}</span></td></tr>`;
   }).join("");
@@ -543,6 +618,10 @@ function dibujarTabla() {
   $("#pag-num").textContent = `${S.pagina + 1} / ${paginas}`;
   $("#pag-ant").disabled = S.pagina === 0; $("#pag-sig").disabled = S.pagina >= paginas - 1;
 }
+$$("#seg-imp button").forEach(b => b.addEventListener("click", () => {
+  $$("#seg-imp button").forEach(x => x.classList.toggle("activo", x === b)); S.sinImp = b.dataset.v === "sin";
+  dibujarTabla(); if ($("#v-competencia").classList.contains("activa")) dibujarCompetencia();
+}));
 $("#pag-ant").addEventListener("click", () => { S.pagina--; dibujarTabla(); $(".tabla-wrap").scrollTop = 0; });
 $("#pag-sig").addEventListener("click", () => { S.pagina++; dibujarTabla(); $(".tabla-wrap").scrollTop = 0; });
 $("#f-texto").addEventListener("input", debounce(aplicarFiltros, 180));
@@ -570,7 +649,7 @@ async function abrirDetalle(art) {
   const ofertas = Object.entries(f.precios).sort((a, b) => a[1].precio - b[1].precio);
   const comp = f.mi_precio != null && f.minimo != null;
   let h = `<div class="resumen-det">
-    <div><div class="t">Mi precio</div><div class="v">${pesos(f.mi_precio)}</div></div>
+    <div><div class="t">Mi precio${f.iva ? ` · sin imp. ${pesos(Math.round(f.mi_precio / (1 + f.iva / 100) * 100) / 100)}` : ""}</div><div class="v">${pesos(f.mi_precio)}</div></div>
     <div><div class="t">Más barato (${esc(f.cadena_minimo || "–")})</div><div class="v">${pesos(f.minimo)}</div></div>
     <div><div class="t">Diferencia vs. más barato</div><div class="v" style="color:${f.dif_vs_minimo_pct > 0 ? "var(--rojo)" : "var(--verde)"}">${pct(f.dif_vs_minimo_pct)}</div></div></div>`;
   h += `<h4>Precios en cada cadena</h4>`;
@@ -584,7 +663,10 @@ async function abrirDetalle(art) {
       <div class="precio">${pesos(p.precio)}</div>
       <div class="extra">${vs}
         ${p.promo ? `<span class="tag promo">${esc(p.promo)}</span>` : ""}
+        ${p.promo_tarjeta ? `<span class="tag gris">Con tarjeta: ${esc(p.promo_tarjeta)}</span>` : ""}
         ${p.precio_lista && p.precio_lista > p.precio_publicado ? `<span>Lista ${pesos(p.precio_lista)}</span>` : ""}
+        ${p.precio_sin_impuestos ? `<span>Sin impuestos ${pesos(p.precio_sin_impuestos)}</span>` : ""}
+        ${p.precio_unitario && p.unidad && p.precio_unitario !== p.precio ? `<span>${pesos(p.precio_unitario)} x ${p.unidad}</span>` : ""}
         ${p.ajustado_por_tamano ? `<span>Ajustado a tu presentación · publicado ${pesos(p.precio_publicado)}</span>` : ""}
         ${!p.disponible ? `<span class="tag gris">Sin stock online</span>` : ""}
         <span>${fecha(p.fecha)} · ${p.metodo === "ean" ? "por código de barras" : p.metodo === "manual" ? "confirmado a mano" : "por descripción"}</span>
@@ -624,6 +706,68 @@ function grafico(hist, mi, nombres) {
   });
   return `<div class="grafico">${s}</svg><div class="ley">${ley}</div></div>`;
 }
+
+// ============================================================ competencia
+async function dibujarCompetencia() {
+  const fmtSel = $("#comp-formato").value;
+  const filas = S.filas.filter(f => !fmtSel || f.formato === fmtSel);
+  const cads = Object.keys(S.cadenas);
+  const cats = [...new Set(filas.map(f => f.categoria || "Sin categoría"))].sort((a, b) => a.localeCompare(b, "es"));
+
+  // --- índice: promedio de (precio cadena / mi precio - 1) por cadena y categoría
+  const celda = (c, cat) => {
+    const xs = filas.filter(f => (!cat || (f.categoria || "Sin categoría") === cat) && f.mi_precio && f.precios[c])
+      .map(f => f.precios[c].precio / f.mi_precio - 1);
+    return xs.length ? { v: xs.reduce((a, b) => a + b, 0) / xs.length * 100, n: xs.length } : null;
+  };
+  const color = v => { const a = Math.min(Math.abs(v) / 15, 1) * 0.55 + 0.08;
+    return v < 0 ? `background:rgba(22,121,74,${a});color:${a > .4 ? "#fff" : "var(--verde)"}` : `background:rgba(180,35,24,${a});color:${a > .4 ? "#fff" : "var(--rojo)"}`; };
+  const filasIdx = cads.map(c => ({ c, tot: celda(c, null), cats: cats.map(cat => celda(c, cat)) }))
+    .sort((a, b) => (a.tot?.v ?? 99) - (b.tot?.v ?? 99));
+  $("#tabla-indice").innerHTML = `<thead><tr><th>Cadena</th><th>Total</th>${cats.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+    filasIdx.map(r => `<tr><td><b>${esc(S.cadenas[r.c])}</b></td>${[r.tot, ...r.cats].map(x => x
+      ? `<td class="c" style="${color(x.v)}">${pct(Math.round(x.v * 10) / 10)}<small>${x.n} art.</small></td>` : `<td class="vacio">·</td>`).join("")}</tr>`).join("") + "</tbody>";
+
+  // --- canasta: artículos que están en todas las cadenas
+  const comunes = filas.filter(f => cads.every(c => f.precios[c]) && f.mi_precio);
+  const usa = comunes.length >= 5 ? comunes : filas.filter(f => f.mi_precio && Object.keys(f.precios).length >= Math.max(1, cads.length - 1));
+  const tot = {};
+  for (const c of cads) tot[c] = usa.reduce((a, f) => a + (f.precios[c] ? precioDe(f.precios[c], f) : NaN), 0);
+  const mio = usa.reduce((a, f) => a + sinImp(f.mi_precio, f), 0);
+  const items = [{ k: "_mi", n: "Mi precio", v: mio }, ...cads.filter(c => !isNaN(tot[c])).map(c => ({ k: c, n: S.cadenas[c], v: tot[c] }))].sort((a, b) => a.v - b.v);
+  const max = Math.max(...items.map(i => i.v)), minC = Math.min(...items.filter(i => i.k !== "_mi").map(i => i.v));
+  $("#canasta-sub").textContent = `${usa.length} artículos que están en ${usa === comunes ? "todas las cadenas" : "casi todas las cadenas"}${S.sinImp ? " · precios sin impuestos" : ""}.`;
+  $("#canasta").innerHTML = items.map(i => `<div class="canasta-fila${i.k === "_mi" ? " mia" : i.v === minC ? " mejor" : ""}">
+    <div><b>${esc(i.n)}</b></div><div class="barra-c"><i style="width:${(i.v / max * 100).toFixed(1)}%"></i></div>
+    <div class="tot">${pesos(Math.round(i.v))}${i.k !== "_mi" && mio ? `<small style="color:${i.v < mio ? "var(--verde)" : "var(--rojo)"}">${pct(Math.round((i.v / mio - 1) * 1000) / 10)} vs. mía</small>` : ""}</div></div>`).join("");
+  $("#canasta-nota").textContent = usa.length ? "Incluye: " + usa.map(f => f.descripcion.toLowerCase()).join(", ") + "." : "";
+
+  // --- promociones activas
+  $("#tabla-promos").innerHTML = `<thead><tr><th>Cadena</th><th>En promo</th><th>Con tarjeta/banco</th><th>% de lo que tiene</th></tr></thead><tbody>` +
+    cads.map(c => { const tiene = filas.filter(f => f.precios[c]); const pr = tiene.filter(f => f.precios[c].promo || (f.precios[c].precio_lista > f.precios[c].precio_publicado));
+      const tj = tiene.filter(f => f.precios[c].promo_tarjeta);
+      return { c, n: pr.length, tj: tj.length, t: tiene.length }; }).sort((a, b) => b.n / (b.t || 1) - a.n / (a.t || 1))
+      .map(r => `<tr><td><b>${esc(S.cadenas[r.c])}</b></td><td>${r.n}</td><td>${r.tj}</td><td>${r.t ? Math.round(r.n / r.t * 100) : 0}%</td></tr>`).join("") + "</tbody>";
+
+  // --- cambios de precio
+  if (!S.cambios) { try { S.cambios = await api("/api/cambios"); } catch { S.cambios = { cambios: [], cambios_7d: [], noDisponible: true }; } }
+  dibujarCambios();
+}
+function dibujarCambios() {
+  const lista = (S.cambios[S.verCambios] || []).filter(c => S.cadenas[c.cadena]);
+  if (S.cambios.noDisponible) { $("#lista-cambios").innerHTML = `<p class="nota-chica">Los cambios de precio aparecen cuando hay al menos dos lecturas guardadas.</p>`; return; }
+  if (!lista.length) { $("#lista-cambios").innerHTML = `<p style="color:var(--ink-2)">Sin cambios de precio en ${S.verCambios === "cambios" ? "la última lectura" : "los últimos 7 días"}.</p>`; return; }
+  const sube = lista.filter(c => c.pct > 0).length;
+  $("#lista-cambios").innerHTML = `<p class="nota-chica" style="margin:0 0 6px">${lista.length} cambios: ${sube} subas y ${lista.length - sube} bajas.</p>` + lista.map(c => `
+    <div class="cambio"><div><div class="que">${esc(S.cadenas[c.cadena])} · ${esc(c.descripcion)}
+      ${c.cruce ? `<span class="tag ${c.pct < 0 ? "verde" : "rojo"}">${esc(c.cruce)}</span>` : ""}</div>
+      <div class="det">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.producto)}</a>` : esc(c.producto)} · ${fecha(c.desde)} → ${fecha(c.hasta)} · tu precio ${pesos(c.mi_precio)}</div></div>
+      <div class="num"><b class="dif ${c.pct > 0 ? "pos" : "neg"}">${pct(c.pct)}</b><span class="det">${pesos(c.antes)} → ${pesos(c.ahora)}</span></div></div>`).join("");
+}
+$$("#seg-cambios button").forEach(b => b.addEventListener("click", () => {
+  $$("#seg-cambios button").forEach(x => x.classList.toggle("activo", x === b)); S.verCambios = b.dataset.v; dibujarCambios();
+}));
+$("#comp-formato").addEventListener("change", dibujarCompetencia);
 
 // ================================================================ revisar
 async function cargarSugerencias() {
@@ -763,7 +907,7 @@ $("#btn-actualizar").addEventListener("click", async () => {
   await cargarFiltros();
   await cargarComparativo();
   cargarSugerencias().catch(() => {});
-  const v = location.hash.slice(1); if (["revisar", "estado"].includes(v)) irA(v);
+  const v = location.hash.slice(1); if (["revisar", "estado", "competencia"].includes(v)) irA(v);
 })();
 // Al volver al comparativo después de confirmar equivalencias, se recarga
 $$('nav button[data-vista="comparativo"]').forEach(b => b.addEventListener("click", () => { if (S.comparativoViejo) { S.comparativoViejo = false; cargarComparativo(); } }));

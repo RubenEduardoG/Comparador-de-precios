@@ -1,5 +1,5 @@
 {
- "nota": "Configuración de la demo. 'mi_precio' es un precio de EJEMPLO. Los precios de las cadenas se leen de sus páginas.",
+ "nota": "Configuración de la demo. 'mi_precio' es un precio de EJEMPLO. Los precios de las cadenas se leen de sus páginas. 'iva' viene de la ficha de cada producto en Carrefour (10,5% frescos, 21% el resto).",
  "cadenas": {
   "carrefour": {
    "nombre": "Carrefour",
@@ -91,7 +91,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "1002",
@@ -129,7 +130,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "1003",
@@ -152,7 +154,8 @@
      "kg": true,
      "slug": "manzana-granny-400g"
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "1004",
@@ -190,7 +193,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "1005",
@@ -228,7 +232,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "1006",
@@ -261,7 +266,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "1007",
@@ -299,7 +305,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2001",
@@ -332,7 +339,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2002",
@@ -365,7 +373,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2003",
@@ -393,7 +402,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2004",
@@ -426,7 +436,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2005",
@@ -454,7 +465,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2006",
@@ -487,7 +499,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "2007",
@@ -515,7 +528,8 @@
      "kg": true,
      "slug": null
     }
-   }
+   },
+   "iva": 10.5
   },
   {
    "articulo": "3001",
@@ -553,7 +567,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "3003",
@@ -591,7 +606,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "3004",
@@ -629,7 +645,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "3005",
@@ -667,7 +684,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "3006",
@@ -700,7 +718,8 @@
      "kg": false,
      "slug": "azucar-superior-ledesma-1-kg-2"
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "3007",
@@ -733,7 +752,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "3008",
@@ -771,7 +791,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "4001",
@@ -809,7 +830,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "4002",
@@ -837,7 +859,8 @@
      "kg": false,
      "slug": "yogur-bebible-tregar-sabor-frutilla-900g-2"
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "4004",
@@ -875,7 +898,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "5001",
@@ -913,7 +937,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "5002",
@@ -941,7 +966,8 @@
      "kg": false,
      "slug": "cerveza-rubia-quilmes-bajocero-473-ml"
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "5003",
@@ -979,7 +1005,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "6001",
@@ -1017,7 +1044,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "6002",
@@ -1035,7 +1063,8 @@
      "kg": false,
      "slug": "jabon-en-polvo-ala-bicarbonato-400-grs-778342"
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "6003",
@@ -1073,7 +1102,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   },
   {
    "articulo": "6004",
@@ -1106,7 +1136,8 @@
      "kg": false,
      "slug": null
     }
-   }
+   },
+   "iva": 21.0
   }
  ]
 }

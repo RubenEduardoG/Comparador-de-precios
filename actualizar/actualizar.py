@@ -58,6 +58,9 @@ def get(url: str, json_=True, intentos=3):
     raise RuntimeError(f"{url[:120]}: {ultimo}")
 
 
+re_tarjeta = re.compile(r"tarjeta|banco|visa|master|cencopay|mercado ?pago|modo|cuenta dni|naranja|amex", re.I)
+
+
 # ----------------------------------------------------------------------- VTEX
 def vtex_convertir(p: dict, kg: bool) -> dict | None:
     items = p.get("items") or []
@@ -72,10 +75,12 @@ def vtex_convertir(p: dict, kg: bool) -> dict | None:
     lista = o.get("ListPrice") or precio
     if lista > precio * 3 or lista < precio:  # Jumbo a veces informa un precio de lista inválido
         lista = precio
-    promos = [t.get("Name", "") for t in (o.get("PromotionTeasers") or []) if isinstance(t, dict)]
-    promos = [x for x in promos if x and "tarjeta" not in x.lower()]  # descuentos solo con tarjeta no cuentan
+    todas = [t.get("Name", "") for t in (o.get("PromotionTeasers") or []) if isinstance(t, dict)]
+    tarjeta = [x for x in todas if x and re_tarjeta.search(x)]  # descuentos que exigen tarjeta o banco
+    promos = [x for x in todas if x and x not in tarjeta]
     return {"nombre": p.get("productName", ""), "precio": round(float(precio), 2), "lista": round(float(lista), 2),
-            "promo": " | ".join(promos)[:40] or None, "url": p.get("link"), "ean": it.get("ean")}
+            "promo": " | ".join(promos)[:40] or None, "promo_tarjeta": " | ".join(tarjeta)[:40] or None,
+            "url": p.get("link"), "ean": it.get("ean")}
 
 
 def leer_vtex(conf: dict, clave: str, articulos: list) -> dict:
@@ -156,11 +161,14 @@ def leer_coto(conf: dict, clave: str, articulos: list) -> dict:
             precio = coto_precio(d, suc)
             if not precio:
                 continue
-            desc = [x.get("discountText") or x.get("text") or x.get("description") or "" for x in d.get("discounts") or []
-                    if isinstance(x, dict)]
-            desc = [x for x in desc if x]
+            desc = []
+            for x in d.get("discounts") or []:
+                if not isinstance(x, dict) or not x.get("discountText"):
+                    continue
+                desc.append((f"{x['takingText']}: " if x.get("takingText") else "") + x["discountText"])
             res[a["articulo"]] = {"nombre": elegido.get("value", ""), "precio": round(float(precio), 2),
                                   "lista": round(float(precio), 2), "promo": " | ".join(desc)[:40] or None,
+                                  "promo_tarjeta": None,
                                   "url": f"{base}/productos/{slugify(a['busqueda'])}"}
         except Exception as e:  # noqa: BLE001
             log(f"  [{clave}] {a['articulo']}: {e}")
@@ -171,6 +179,52 @@ LECTORES = {"vtex": leer_vtex, "coto": leer_coto}
 
 
 # ------------------------------------------------------------- datos.json
+_RE_CANT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(KG|G|L|ML|CC)\b")
+
+
+def contenido(desc: str):
+    """(cantidad, unidad) del artículo según su descripción: 'X KG' -> (1, kg); '500 G' -> (0.5, kg)."""
+    d = desc.upper()
+    if re.search(r"\bX\s*KG\b", d):
+        return 1.0, "kg"
+    m = _RE_CANT.search(d)
+    if not m:
+        return None, None
+    n = float(m.group(1).replace(",", "."))
+    u = m.group(2)
+    return {"KG": (n, "kg"), "G": (n / 1000, "kg"), "L": (n, "l"), "ML": (n / 1000, "l"), "CC": (n / 1000, "l")}[u]
+
+
+def cambios_entre(hist: dict, cfg: dict, desde: str | None, nombres: dict) -> list:
+    """Cambios de precio por cadena entre su lectura anterior (o la primera desde 'desde') y la última."""
+    arts = {a["articulo"]: a for a in cfg["articulos"]}
+    pend = {tuple(x) for x in cfg["pendientes"]}
+    res = []
+    for cad in nombres:
+        lect = [f for f in sorted(hist) if cad in hist[f]]
+        if len(lect) < 2:
+            continue
+        ultima = lect[-1]
+        base = lect[-2] if desde is None else next((f for f in lect if f >= desde), lect[0])
+        if base == ultima:
+            continue
+        for art, p in hist[ultima][cad].items():
+            q = hist[base][cad].get(art)
+            if not q or art not in arts or (art, cad) in pend or abs(p["precio"] - q["precio"]) < 0.01:
+                continue
+            mi = arts[art]["mi_precio"]
+            cruce = None
+            if q["precio"] >= mi > p["precio"]:
+                cruce = "Quedó más barato que tu precio"
+            elif q["precio"] <= mi < p["precio"]:
+                cruce = "Quedó más caro que tu precio"
+            res.append({"cadena": cad, "articulo": art, "descripcion": arts[art]["descripcion"],
+                        "categoria": arts[art]["categoria"], "producto": p["nombre"], "antes": q["precio"],
+                        "ahora": p["precio"], "pct": round((p["precio"] / q["precio"] - 1) * 100, 1),
+                        "desde": base, "hasta": ultima, "mi_precio": mi, "cruce": cruce, "url": p.get("url")})
+    res.sort(key=lambda c: (c["cruce"] is None, -abs(c["pct"])))
+    return res
+
 def armar_datos(cfg: dict, hist: dict, estado_cad: dict, ahora: str) -> dict:
     nombres = {k: v["nombre"] for k, v in cfg["cadenas"].items()}
     pend = {tuple(x) for x in cfg["pendientes"]}
@@ -184,6 +238,7 @@ def armar_datos(cfg: dict, hist: dict, estado_cad: dict, ahora: str) -> dict:
     filas, sug, historial, productos = [], [], {}, {c: [] for c in nombres}
     for a in cfg["articulos"]:
         art, mi = a["articulo"], a["mi_precio"]
+        cant, uni = contenido(a["descripcion"])
         precios = {}
         for cad, c in a["cadenas"].items():
             if (cad, art) not in ultimo:
@@ -200,7 +255,11 @@ def armar_datos(cfg: dict, hist: dict, estado_cad: dict, ahora: str) -> dict:
                 continue
             if f < limite:
                 continue
+            iva = a.get("iva") or 21.0
             precios[cad] = {"precio": p["precio"], "precio_publicado": p["precio"], "precio_lista": p["lista"],
+                            "precio_sin_impuestos": round(p["precio"] / (1 + iva / 100), 2),
+                            "precio_unitario": round(p["precio"] / cant, 2) if cant else None, "unidad": uni,
+                            "promo_tarjeta": p.get("promo_tarjeta"),
                             "ajustado_por_tamano": False, "producto": p["nombre"], "id_producto": pid, "url": p["url"],
                             "promo": p.get("promo"), "fecha": f, "metodo": "ean" if (a.get("ean") and not c["kg"]) else "manual",
                             "disponible": True}
@@ -215,6 +274,7 @@ def armar_datos(cfg: dict, hist: dict, estado_cad: dict, ahora: str) -> dict:
         valores = [v["precio"] for v in precios.values()]
         fila = {"articulo": art, "ean": a.get("ean"), "descripcion": a["descripcion"], "categoria": a["categoria"],
                 "subclase": a["subclase"], "formato": a["formato"], "mi_precio": mi, "precios": precios,
+                "iva": a.get("iva") or 21.0, "contenido": cant, "unidad": uni,
                 "cadenas_encontradas": len(valores)}
         if valores:
             mn = min(valores)
@@ -244,6 +304,9 @@ def armar_datos(cfg: dict, hist: dict, estado_cad: dict, ahora: str) -> dict:
         "sugerencias": {"total": len(sug), "nombres": nombres, "sugerencias": sug},
         "historial": historial,
         "productos": productos,
+        "cambios": cambios_entre(hist, cfg, None, nombres),
+        "cambios_7d": cambios_entre(hist, cfg, limite, nombres),
+        "lecturas": lecturas[-60:],
     }
 
 

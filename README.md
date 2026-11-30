@@ -15,6 +15,8 @@ Es una página estática (un solo `index.html`), sin dependencias ni compilació
 ## Qué se puede probar
 
 - **Comparativo**: tabla con el precio propio contra cada cadena, filtros, buscador y detalle por artículo con gráfico de evolución.
+- **Competencia**: índice de precios por cadena y categoría, canasta comparada, promociones activas y cambios de precio (última lectura y últimos 7 días), con aviso cuando una cadena cruza tu precio.
+- **Precios con y sin impuestos** (se descuenta el IVA de cada producto: 10,5% frescos, 21% el resto), precio por kilo o litro y promos con tarjeta o banco por separado.
 - **Revisar equivalencias**: confirmar qué producto de cada cadena corresponde a cada artículo.
 - **Estado y actualización**: estado de lectura de cada cadena (en la demo, la actualización es simulada).
 
