@@ -2,9 +2,10 @@ name: Actualizar precios
 
 on:
   schedule:
-    # 9:00 y 18:00 hora de Argentina (12:00 y 21:00 UTC). GitHub puede demorar unos minutos.
-    - cron: "0 12 * * *"
-    - cron: "0 21 * * *"
+    # ~9:00 y ~18:00 hora de Argentina. Minutos "raros" para que GitHub no las demore tanto
+    # (a la hora en punto hay mucha cola y puede atrasarse horas).
+    - cron: "23 11 * * *"
+    - cron: "23 20 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
