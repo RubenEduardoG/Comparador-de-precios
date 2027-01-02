@@ -1,30 +1,30 @@
 {
  "carrefour": {
-  "fin": "2027-01-01T15:54",
+  "fin": "2027-01-01T22:22",
   "productos": 31,
   "errores": 0,
   "estado": "ok"
  },
  "coto": {
-  "fin": "2027-01-01T15:54",
+  "fin": "2027-01-01T22:22",
   "productos": 0,
   "errores": 26,
   "estado": "error"
  },
  "dia": {
-  "fin": "2027-01-01T15:54",
+  "fin": "2027-01-01T22:22",
   "productos": 25,
   "errores": 0,
   "estado": "ok"
  },
  "jumbo": {
-  "fin": "2027-01-01T15:54",
+  "fin": "2027-01-01T22:22",
   "productos": 27,
   "errores": 0,
   "estado": "ok"
  },
  "changomas": {
-  "fin": "2027-01-01T15:54",
+  "fin": "2027-01-01T22:22",
   "productos": 21,
   "errores": 0,
   "estado": "ok"
